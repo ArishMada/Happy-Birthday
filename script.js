@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /* ====== EDIT ME ====== */
 const CONFIG = {
-  bannerText: 'Happy Birthday Babe',
+  bannerText: '❤️ Happy Birthday Babe ❤️',
   left:  ['images/1.jpeg', 'images/2.jpeg', 'images/3.jpeg', 'images/4.jpeg'],
   right: ['images/5.jpeg', 'images/6.jpeg', 'images/7.jpeg', 'images/8.jpeg'],
   big:   'images/big.jpeg',
