@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Happy Birthday Babe 🎂</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">Click the door to enter<small>walk closer, then click the door</small></div>
+<div id="wish">Make a wish ✨</div>
+<button id="blow">🎂 Blow out the candles</button>
+<button id="letterBtn">💌 <span class="k">Press F to </span>read the letter</button>
+<div id="letter"><div class="paper"><h2 id="lTo"></h2><div id="lBody"></div><p id="lFrom"></p><div class="lclose"><span class="k">Press F or </span>tap anywhere to close</div></div></div>
+<div id="hud">
+  <span>Drag to look around · W A S D / arrow keys to walk · Space to jump</span>
+  <div id="pad"><button id="fwd">▲</button><button id="back">▼</button><button id="jump">JUMP</button></div>
+</div>
+<script type="module" src="script.js"></script>
+</body>
+</html>
