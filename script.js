@@ -255,7 +255,7 @@ function frame(w, h, file, p, rotY, label, lamp = true) {
   const g = new THREE.Group(); g.position.set(...p); g.rotation.y = rotY; scene.add(g);
   add(new THREE.BoxGeometry(w + .5, h + .5, .14), gold, 0, 0, 0, g);
   add(new THREE.BoxGeometry(w + .2, h + .2, .18), dgold, 0, 0, 0, g);
-  const m = std(0xffffff, { map: placeholder(label), roughness: .6 });
+  const m = std(0xeee6d8, { map: placeholder(label), roughness: 0.7 });
   add(new THREE.PlaneGeometry(w, h), m, 0, 0, .095, g);
   add(new THREE.BoxGeometry(w * .5, .05, .1), barMat, 0, h / 2 + .5, .25, g); // picture light
   if (lamp) {                                                                   // its real light, only on in "mood" mode
@@ -380,17 +380,17 @@ confetti(520, d => { d.position.set(rnd(-(HW - 1), HW - 1), .02, rnd(-(L / 2 - 1
 
 /* ---------- banner ---------- */
 const bt = canvasTex(1024, 256, (g, w, h) => {
-  g.fillStyle = '#f6e7d8'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#000000'; g.fillRect(0, 0, w, h);
   g.strokeStyle = '#b8913a'; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28);
   g.strokeStyle = '#e8a0b4'; g.lineWidth = 3; g.strokeRect(30, 30, w - 60, h - 60);
-  g.fillStyle = '#8a2e45'; g.font = 'italic 96px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#ffffff'; g.font = 'italic 72px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(CONFIG.bannerText, w / 2, h / 2 + 4);
 });
 const banner = new THREE.Group(); banner.position.set(0, 5, -2.5); scene.add(banner);
 const bm = new THREE.MeshStandardMaterial({ map: bt, roughness: .8 });
-add(new THREE.PlaneGeometry(4.8, 1.2), bm, 0, 0, 0, banner);
-add(new THREE.PlaneGeometry(4.8, 1.2), bm, 0, 0, -.01, banner).rotation.y = Math.PI;
-[-2.1, 2.1].forEach(x => add(new THREE.CylinderGeometry(.012, .012, H - 5 - .6, 6), gold, x, .6 + (H - 5 - .6) / 2, 0, banner));
+add(new THREE.PlaneGeometry(6.0, 1.2), bm, 0, 0, 0, banner);
+add(new THREE.PlaneGeometry(6.0, 1.2), bm, 0, 0, -.01, banner).rotation.y = Math.PI;
+[-2.7, 2.7].forEach(x => add(new THREE.CylinderGeometry(.012, .012, H - 5 - .6, 6), gold, x, .6 + (H - 5 - .6) / 2, 0, banner));
 
 /* ---------- entrance balloon arch ---------- */
 const archZ = ARCHZ, archRX = 3.4, archRY = 5.2, archB = [];
@@ -862,7 +862,7 @@ renderer.setAnimationLoop(() => {
   pictureSpots.forEach(l => l.intensity = 170 * moodT);
   hemi.intensity = 2.4 - 1.85 * moodT; hemi.color.lerpColors(cDay, cNight, moodT);
   skyMat.color.lerpColors(cWhite, cSkyDark, moodT); lanternMat.color.lerpColors(cLan, cLanDark, moodT);
-  barMat.emissive.lerpColors(cE0, cE1, moodT); barMat.emissiveIntensity = 1 + 1.6 * moodT;
+  barMat.emissive.lerpColors(cE0, cE1, moodT); barMat.emissiveIntensity = 1.6 * moodT;
   led.color.lerpColors(cLedOff, cLedOn, moodT); lever.rotation.x += ((mood ? -.5 : .5) - lever.rotation.x) * Math.min(dt * 18, 1);
   if (done && !tipShown) {
     tipShown = true; hint.innerHTML = 'Psst… there’s a light switch by the door 💡<small>turn around and give it a click</small>';
